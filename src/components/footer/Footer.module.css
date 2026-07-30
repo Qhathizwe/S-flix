@@ -44,6 +44,13 @@ h3 {
 {
     display: inline-flex;
     gap: 10px;
+    
+}
+.footer img:hover{
+    cursor: pointer;
+    transform: scale(1.05);
+    box-shadow: 0 15px 20px rgba(224, 7, 7, 0.904);
+    box-shadow:0 8px 16px 0 rgba(185, 5, 5, 0.6);
 }
 
 /* @media (width>= 1024px){

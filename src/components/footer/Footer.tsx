@@ -52,10 +52,10 @@ const Footer = () => {
       <div className={styles.FollowUs}>
         <h2>Follow Us</h2> <br />
         <span className={styles.Socials }>
-            <img src={facebook_icon}/>
-            <img src= {twitter_icon}/>
-            <img src = {instagram_icon}/>
-            <img src = {youtube_icon}/>
+            <img src={facebook_icon} style={{transitionDuration: '0.4s', transition: 'all 0.4s'}}/>
+            <img src= {twitter_icon} style={{transitionDuration: '0.4s', transition: 'all 0.4s'}}/>
+            <img src =  {instagram_icon} style={{transitionDuration: '0.4s', transition: 'all 0.4s'}}/>
+            <img src = {youtube_icon} style={{transitionDuration: '0.4s', transition: 'all 0.4s'}}/>
         </span>
       </div>
     </div>

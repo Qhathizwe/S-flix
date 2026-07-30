@@ -1,0 +1,14 @@
+.slide-container{
+    background-color: black;
+}
+.slide-item{
+ display: inline-flex;
+ cursor: pointer;
+ transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+}
+
+/* Zoom in slightly on hover */
+.slide-item:hover {
+  transform: scale(1.05);
+  box-shadow: 0 15px 20px rgba(224, 7, 7, 0.904);
+}
