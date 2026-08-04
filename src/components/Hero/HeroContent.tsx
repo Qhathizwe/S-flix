@@ -21,10 +21,10 @@ const HeroContent = () => {
          
         <div className={styles.Description_playBtn} style={{width: '100%'}}>
         <p  className={styles.description}>
-           The Polygamist is a South African drama series with strong elements <br /> 
-           of a telenovela, melodrama, and romantic thriller. Adapted from Sue <br /> 
-           Nyathi's acclaimed novel, the TV-MA show explores themes of betrayal, <br /> 
-           patriarchal power, and consequence by following the tangled, <br /> 
+           The Polygamist is a South African drama series with strong elements 
+           of a telenovela, melodrama, and romantic thriller. Adapted from Sue 
+           Nyathi's acclaimed novel, the TV-MA show explores themes of betrayal, 
+           patriarchal power, and consequence by following the tangled,  
            secretive love life of a wealthy Johannesburg businessman.</p>
 
         <div className={styles.PlayButton}>
