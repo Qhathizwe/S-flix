@@ -4,28 +4,22 @@
   padding: 0;
 }
 
-.appContainer
-{
-    display: flex;
-    flex-wrap: wrap;
-    flex-direction: column;
-    width: 100vw;
-    box-sizing: border-box;
-    height: 100vh;
-}
-
-/* media query for 1024px (desktop) */
-@media (width >= 1024px){
-    
+.appContainer {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  overflow-x: hidden; /* safety net against any child overflow */
 }
 
 /* media query for 768px (tablet) */
-@media (width >= 768px){
-
+@media (min-width: 768px) {
 
 }
 
-/* media query for 320px (mobile) */
-@media (width >= 320px){
-
+/* media query for 1024px (desktop) */
+@media (min-width: 1024px) {
+  .appContainer {
+    max-width: 1440px; /* optional: cap content width on large screens */
+    margin: 0 auto;
+  }
 }
