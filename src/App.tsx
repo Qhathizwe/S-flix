@@ -10,7 +10,7 @@ import styles from './components/main/MainContent.module.css'
 export default function App() {
   return (
     <>
-    <div className="app-container">
+    <div className='appContainer'>
     <Hero />
     <MainContent  />
 

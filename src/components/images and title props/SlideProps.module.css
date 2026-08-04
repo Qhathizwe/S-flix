@@ -1,14 +1,80 @@
-.slide-container{
-    background-color: black;
-}
-.slide-item{
- display: inline-flex;
- cursor: pointer;
- transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+.slider-container {
+  display: flex;
+  flex-direction: column;
+  background-color: black;
+  width: 100%;
+  padding: 20px 16px 40px;
+  box-sizing: border-box;
+  overflow: hidden; /* prevents container itself from overflowing viewport */
 }
 
-/* Zoom in slightly on hover */
+.slider-title {
+  font-size: clamp(24px, 6vw, 40px);
+  color: red;
+  font-family: 'Bebas Neue', sans-serif;
+  font-weight: 400;
+  font-style: normal;
+  text-align: left;
+  margin-bottom: 16px;
+}
+
+/* Mobile base: horizontal scroll strip, matches "Drag to Next" pattern */
+.slider-track {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 8px;
+}
+
+.slide-item {
+  flex: 0 0 auto;
+  width: clamp(140px, 40vw, 220px);
+  scroll-snap-align: start;
+  overflow: hidden;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+}
+
 .slide-item:hover {
   transform: scale(1.05);
-  box-shadow: 0 15px 20px rgba(224, 7, 7, 0.904);
+  box-shadow: 0 15px 20px rgba(224, 7, 7, 0.9);
+}
+
+.slide-img {
+  width: 100%;
+  aspect-ratio: 2 / 3; /* matches typical movie poster proportions */
+  object-fit: cover;
+  display: block;
+}
+/* Tablet and up: switch to a 4-column grid, no scroll needed */
+@media (min-width: 768px) {
+  .slider-track {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    overflow-x: visible;
+  }
+  .slide-item {
+    width: 100%;
+  }
+}
+
+/* Small laptop and up */
+@media (min-width: 1024px) {
+  .slider-container {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 24px;
+    padding: 20px 40px 40px;
+  }
+  .slider-title {
+    width: 20%;
+    text-align: center;
+    margin-bottom: 0;
+  }
+  .slider-track {
+    width: 80%;
+  }
 }

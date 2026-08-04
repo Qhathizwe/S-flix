@@ -1,56 +1,105 @@
-
-
-.MainSection
-{
-    box-sizing: border-box;
-    background-color: black;
-    padding-top: 100px;
-    flex-wrap: wrap;
+.appContainer {
+  width: 100%;
+  overflow-x: hidden;
 }
 
-.SG_Content
-{
-    width:100%;
-    display: inline-flex;
-    padding-top: 50px;
-    padding-bottom: 50px;
-    flex-wrap: wrap;
+.SG_Content {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 20px 16px 40px;
+  box-sizing: border-box;
+  background-color: black;
+  position: relative;
 }
-.SG_Topic
-{
+
+.SG_Topic {
+  color: red;
+  text-align: left;
+  font-size: clamp(24px, 6vw, 40px);
+  font-family: 'Bebas Neue', sans-serif;
+  font-weight: 400;
+  font-style: normal;
+  margin-bottom: 16px;
+}
+
+.SG_pics {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 8px;
+}
+
+.genre {
+  flex: 0 0 auto;
+  width: clamp(140px, 40vw, 220px);
+  height: clamp(160px, 30vw, 220px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  text-align: center;
+  color: white;
+  cursor: pointer;
+  scroll-snap-align: start;
+  transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+}
+
+.genre:hover {
+  transform: scale(1.05);
+  box-shadow: 0 15px 20px rgba(224, 7, 7, 0.6);
+}
+
+.genreRed { background-color: #e50914; }
+.genrePurple { background-color: purple; }
+.genreCyan { background-color: darkcyan; }
+.genreOrange { background-color: rgb(255, 193, 38); }
+
+.drag-hint {
+  color: white;
+  font-size: 14px;
+  letter-spacing: 1px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.drag-hint svg {
+  transition: transform 0.2s ease;
+}
+
+.drag-hint:hover svg {
+  transform: translateX(4px);
+}
+
+/* Tablet and up: switch to grid, drop scroll */
+/* remove the old min-width: 768px row-switch block for SG_Content entirely */
+
+/* Small laptop and up: switch to row layout, matches SlideProps breakpoint */
+@media (min-width: 1040px) {
+  .SG_Content {
+    flex-direction: row;
+    align-items: flex-start;
+    padding: 40px;
+    gap: 24px;
+  }
+    .SG_Topic {
     width: 20%;
-    color:red;
+    flex-shrink: 0;
     text-align: center;
-    font-size: 40px;
-    font-Family: 'Bebas Neue', sans-serif;
-    font-weight: 400;
-    font-style: normal;
-}
-.SG_pics
-{
+    font-size: clamp(24px, 2.5vw, 34px); /* smaller than the mobile clamp, fits column */
+    white-space: normal; /* allow wrap, but it'll be more graceful now */
+  }
+  .SG_pics {
     width: 80%;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 15px;
-    height: 300px;
-    font-size: 15px;
-    color: white;
-    
-
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    overflow-x: visible;
+  }
+  .genre {
+    width: 100%;
+  }
 }
-
-.genre:hover{
-    cursor: pointer;
-    transform: scale(1.05);
-    box-shadow: 0 15px 20px rgba(224, 7, 7, 0.904);
-    box-shadow:0 8px 16px 0 rgba(185, 5, 5, 0.6);
-}
-.LR{
-    display: flex;
-}
-.SG_Content{
-    background-color: black;
-}
-
-
-
