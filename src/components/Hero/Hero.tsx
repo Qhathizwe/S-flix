@@ -1,36 +1,41 @@
 
 import styles from './Hero.module.css'
-import searchIcon from './Hero-assets/search-icon.png';
-import The_Polygamist from './Hero-assets/the_polygamist.png';
-import HeroContent from './HeroContent';
+import heroImage from './Hero-assets/the_polygamist.png'
+import searchIcon from './Hero-assets/search-icon.png'
+import HeroContent from './HeroContent'
 
-
-const Hero = () => {
+export default function Hero() {
   return (
+    <header className={styles.hero}>
+      <div
+        className={styles.backdrop}
+        style={{ backgroundImage: `url(${heroImage})` }}
+      />
 
-    <section className={styles.HeroContainer}>
-      <div className={styles.HeroImage} style={{backgroundImage: `url(${The_Polygamist})`}}>
-        <nav>
-        <div className={styles.content}>
-        <div className={styles.ham_logo}>
-          <span className={styles['ham-menu']}>☰</span>
-          <h2 className={styles.logo}>
-          <span className={styles['logo-S']}>S-</span>flix.</h2>
+      <div className={styles.shade} />
+
+      <nav className={styles.nav}>
+        <button className={styles.menuButton} aria-label="Open menu">
+          <span />
+          <span />
+        </button>
+
+        <a className={styles.logo} href="#">
+          <span>S-</span>flix.
+        </a>
+
+        <div className={styles.actions}>
+          <button className={styles.searchButton} aria-label="Search">
+            <img src={searchIcon} alt="" />
+          </button>
+
+          <button className={styles.subscribe}>
+            SUBSCRIBE
+          </button>
         </div>
-          <div className={styles['search-btn']}>
-          <span className={styles['search-bar']}>
-              <img src={searchIcon} alt='Search-icon' />
-          </span>
-          <button className={styles.subscribe}>Subscribe</button>
-        </div>
-        </div>
-        </nav>
-        <HeroContent />
-      </div>
-    
-    </ section>
-  
+      </nav>
+
+      <HeroContent />
+    </header>
   )
 }
-
-export default Hero
