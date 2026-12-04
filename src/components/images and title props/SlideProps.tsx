@@ -1,30 +1,47 @@
+
 import styles from './SlideProps.module.css'
 
 export interface SlideItem {
-  id: string | number;
-  src: string;
-  alt: string;
+  id: string | number
+  src: string
+  alt: string
 }
 
 interface SlideProps {
-  title: string;
-  Slides: [SlideItem, SlideItem, SlideItem, SlideItem];
+  title: string
+  Slides: SlideItem[]
 }
 
 export function SlideItems({ title, Slides }: SlideProps) {
   return (
-    <div className={styles['slider-container']}>
-      <h2 className={styles['slider-title']}>{title}</h2>
+    <section className={styles.sliderContainer}>
+      <div className={styles.sectionIntro}>
+        <h2>{title}</h2>
 
-      <div className={styles['slider-track']}>
-        {Slides.map((Slide) => (
-          <div key={Slide.id} className={styles['slide-item']}>
-            <img src={Slide.src} alt={Slide.alt} className={styles['slide-img']} />
+        <span className={styles.dragHint}>
+          DRAG TO NEXT <i />
+        </span>
+      </div>
+
+      <div className={styles.sliderTrack}>
+        {Slides.map((slide, index) => (
+          <div key={slide.id} className={styles.slideItem}>
+            <img
+              src={slide.src}
+              alt={slide.alt}
+              className={styles.slideImage}
+            />
+
+            {title === 'TOP TRENDING' && (
+              <span className={styles.rank}>
+                {index + 1}
+              </span>
+            )}
           </div>
         ))}
       </div>
-    </div>
-  );
+    </section>
+  )
 }
 
-export default SlideItems;
+export default SlideItems
