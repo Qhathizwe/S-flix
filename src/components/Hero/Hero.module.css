@@ -1,103 +1,176 @@
 
-.HeroImage
-{
-    background-repeat: no-repeat;
-    background-position: center;
-    box-sizing: border-box;
-    background-size: cover;
-    height: 100%;
-    width: 100%;
+.hero {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  height: clamp(620px, 78vh, 850px);
+  min-height: 620px;
+  overflow: hidden;
+  background: #080505;
 }
 
-nav
-{
-    color: white;
-    height: 10%;
-    display: flex;
-    flex-wrap: nowrap;
-    box-sizing: border-box;
+.backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background-size: cover;
+  background-position: center 35%;
+  background-repeat: no-repeat;
+  opacity: 0.9;
 }
-.content
-{
-    display: flex;
-    justify-content: space-between;
-    align-content: center;
-    width: 100%;
-    flex-wrap: nowrap;
-    gap: 10px;
-}
-.ham-menu
-{
-    cursor: pointer;
-    font-size: clamp(20px, 5vw, 30px);
-    color: grey;
-}
-.logo
-{
-    display: flex;
-    font-size: clamp(18px, 4vw, 30px);
-    font-weight: bold;
-    font-family:'segoe ui', sans-serif;
-    white-space: nowrap;
-}
-.logo-S
-{
-    color: #e50914;
-}
-.ham_logo{
-     display: flex;
-     align-items: center;
-     gap: clamp(50px, 10vw, 400px);
 
+.shade {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(7, 3, 3, 0.96) 0%,
+      rgba(7, 3, 3, 0.82) 32%,
+      rgba(7, 3, 3, 0.3) 70%,
+      rgba(7, 3, 3, 0.12) 100%
+    ),
+    linear-gradient(
+      0deg,
+      #080505 0%,
+      transparent 25%,
+      transparent 85%,
+      rgba(0, 0, 0, 0.4) 100%
+    );
 }
-.search-btn{
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
-    gap: clamp(10px, 3vw, 24px);
-    flex-shrink: 0;
 
+.nav {
+  height: 76px;
+  padding: 0 5%;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  align-items: center;
 }
-.search-bar
-{
-    display: flex;
-    cursor: pointer;
-    align-content: center;
+
+.menuButton,
+.searchButton {
+  border: 0;
+  background: transparent;
+  padding: 8px;
+  cursor: pointer;
 }
-.search-bar img {
-    width: clamp(20px, 4vw, 40px);
-    height: clamp(20px, 4vw, 40px);
+
+.menuButton {
+  width: 35px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
 }
-.subscribe
-{
-    background-color: rgb(230, 7, 7);
-    color: white;
-    font-weight:bolder;
-    font-size: clamp(13px, 2.5vw, 20px);
-    padding: clamp(8px, 2vw, 12px) clamp(14px, 3vw, 22px);
-    border: none;
-    border-radius: 10px;
-    text-decoration: none;
-    cursor: pointer;
-    transition: all 0.3s ease-in-out;
-    white-space: nowrap;
-} 
+
+.menuButton span {
+  display: block;
+  width: 23px;
+  height: 2px;
+  background: #eee;
+}
+
+.menuButton span:last-child {
+  width: 16px;
+}
+
+.logo {
+  justify-self: center;
+  text-decoration: none;
+  color: #eee;
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -1.5px;
+}
+
+.logo span {
+  color: #e1262c;
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 24px;
+}
+
+.searchButton img {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+}
+
+.subscribe {
+  background: #c90e12;
+  border: 0;
+  color: white;
+  font-size: 11px;
+  letter-spacing: 1px;
+  padding: 13px 22px;
+  cursor: pointer;
+  transition: background 0.25s ease;
+}
 
 .subscribe:hover {
-  background-color: #e84118; 
-  transform: scale(1.05);    
+  background: #f02a30;
 }
 
-/* Tablet and up */
-@media (min-width: 768px) {
-  nav {
-    padding: 24px 40px;
+@media (max-width: 760px) {
+  .hero {
+    height: 700px;
+    min-height: 650px;
+  }
+
+  .backdrop {
+    background-position: 60% center;
+  }
+
+  .shade {
+    background:
+      linear-gradient(
+        90deg,
+        rgba(7, 3, 3, 0.94),
+        rgba(7, 3, 3, 0.5)
+      ),
+      linear-gradient(
+        0deg,
+        #080505 0%,
+        transparent 45%
+      );
+  }
+
+  .nav {
+    height: 65px;
+    padding: 0 18px;
+  }
+
+  .logo {
+    font-size: 23px;
+  }
+
+  .actions {
+    gap: 8px;
+  }
+
+  .subscribe {
+    padding: 10px 12px;
+    font-size: 9px;
   }
 }
 
-/* Small laptop and up */
-@media (min-width: 1024px) {
-  nav {
-    padding: 30px 60px;
+@media (max-width: 420px) {
+  .hero {
+    height: 680px;
+    min-height: 620px;
+  }
+
+  .subscribe {
+    padding: 9px;
+    font-size: 8px;
+  }
+
+  .searchButton img {
+    width: 18px;
+    height: 18px;
   }
 }
