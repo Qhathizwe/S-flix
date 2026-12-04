@@ -1,46 +1,58 @@
 
 import styles from './HeroContent.module.css'
-import NextArrow from '../Hero/Hero-assets/next-button.png';
-import PrevArrow from '../Hero/Hero-assets/back.png';
-import PlayButton from '../Hero/Hero-assets/playIcon.png';
 
+import NextArrow from './Hero-assets/next-button.png'
+import PrevArrow from './Hero-assets/back.png'
+import PlayButton from './Hero-assets/playIcon.png'
 
-
-
-const HeroContent = () => {
+export default function HeroContent() {
   return (
-   
-    <div className={styles.HeroContent}>
-    
-        <div className={'title'}>
-          <h2  className={styles.netflix}>NETFLIX ENTERTAINMENTS STUDIO'S PRESENTS</h2>
-          <h3 className={styles.author}>Sue Nyathi</h3>
-          <h1 className={styles.title}>THE POLYGAMIST</h1>
-          <h3 className={styles.year}> 2026 . 1 Season 22 Episodes . Multi Language . Drama </h3>
-        </div>
-         
-        <div className={styles.Description_playBtn} style={{width: '100%'}}>
-        <p  className={styles.description}>
-           The Polygamist is a South African drama series with strong elements 
-           of a telenovela, melodrama, and romantic thriller. Adapted from Sue 
-           Nyathi's acclaimed novel, the TV-MA show explores themes of betrayal, 
-           patriarchal power, and consequence by following the tangled,  
-           secretive love life of a wealthy Johannesburg businessman.</p>
+    <div className={styles.content}>
+      <div className={styles.copy}>
+        <h2 className={styles.presented}>
+          NETFLIX ENTERTAINMENTS STUDIO'S PRESENTS
+        </h2>
 
-        <div className={styles.PlayButton}>
-        <img src={PlayButton} alt='Play-button' style={{width: '150px', height: '120px', cursor: 'pointer', }} />
-        </div>
-        <h1 className={styles.streaming}>STRE<span style={{backgroundColor: 'red'}}>AMING NOW    .</span></h1>
-        </div>
-        
-        <div>
-          <img src={PrevArrow} alt='Prev-arrow' style={{width: '60px', height: '60px', cursor: 'pointer',}} />
-          <img src={NextArrow} alt='Next-arrow' style={{width: '55px', height: '55px', cursor: 'pointer',}} />
+        <h3 className={styles.author}>Sue Nyathi</h3>
 
-        </div>
-        
+        <h1 className={styles.title}>THE POLYGAMIST</h1>
+
+        <h3 className={styles.meta}>
+          2026 <b>•</b> 1 Season 22 Episodes <b>•</b>
+          Multi Language <b>•</b> Drama
+        </h3>
+
+        <p className={styles.description}>
+          The Polygamist is a South African drama series with strong
+          elements of a telenovela, melodrama, and romantic thriller.
+          Adapted from Sue Nyathi's acclaimed novel, the TV-MA show
+          explores themes of betrayal, patriarchal power, and consequence
+          by following the tangled, secretive love life of a wealthy
+          Johannesburg businessman.
+        </p>
+      </div>
+
+      <div className={styles.playArea}>
+        <button
+          className={styles.playButton}
+          aria-label="Play The Polygamist"
+          type="button"
+        >
+          <img src={PlayButton} alt="" />
+        </button>
+
+        <span>STREAMING NOW</span>
+      </div>
+
+      <div className={styles.navigation}>
+        <button type="button" aria-label="Previous">
+          <img src={PrevArrow} alt="" />
+        </button>
+
+        <button type="button" aria-label="Next">
+          <img src={NextArrow} alt="" />
+        </button>
+      </div>
     </div>
   )
 }
-
-export default HeroContent

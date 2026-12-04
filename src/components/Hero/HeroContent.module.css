@@ -1,127 +1,292 @@
 
-.HeroContent{
-    display: flex;
-    flex-direction: column;
-    color:LIGHTGRAY;
-    margin-left: clamp(16px, 5vw, 70px);
-    margin-top: clamp(60px, 15vw, 250px);
-    margin-right: clamp(16px, 5vw, 70px);
-    flex-direction: wrap;
-    gap: clamp(12px, 2vw, 20px);
-    box-sizing: border-box;
+.content {
+  position: relative;
+  width: min(calc(100% - 64px), 1220px);
+  height: calc(100% - 76px);
+  margin: 0 auto;
 }
-.year {
-  font-size: clamp(11px, 2vw, 15px);
-}
-.Description_playBtn
-{
-    display: flex;
-    flex-wrap: wrap;
-    align-items: flex-start;
-    gap: clamp(12px, 2vw, 20px);
-    width: 100%;
 
+/* HERO TEXT */
+
+.copy {
+  position: absolute;
+  top: 24%;
+  left: 0;
+  width: 46%;
+  max-width: 540px;
 }
-.netflix
-{
-    font-family: Anton, sans-serif;
-    font-weight: 400;
-    font-style: normal;
-    font-size: clamp(9px, 1.8vw, 14px);
-    letter-spacing: 1px;
+
+.presented {
+  color: #c6baba;
+  font: 11px Georgia, serif;
+  letter-spacing: 1px;
+  margin: 0 0 17px;
 }
-.author
-{
-     color: green;
-     font-family: Anton, sans-serif;
-     font-weight: 400;
-     font-style: normal;
-     font-size: clamp(12px, 2vw, 18px);
+
+.author {
+  color: #3caa70;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  margin: 0 0 9px;
 }
-.title
-{
-    font-Family: Bebas Neue, sans-serif;
-    font-weight: 400;
-    font-style: normal;
-    font-size: clamp(28px, 8vw, 60px);
-    line-height: 1.05;
+
+.title {
+  color: #e8e5e5;
+  font: 900 clamp(55px, 7vw, 88px)/0.95 'Bebas Neue', sans-serif;
+  letter-spacing: 1px;
+  margin: 0 0 32px;
+  text-shadow: 2px 2px #555;
 }
-.description
-{
-    font-size: clamp(13px, 1.6vw, 16px);
-    max-width: 520px;
-    line-height: 1.5;
+
+.meta {
+  color: #ddd;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.8;
+  margin: 0 0 14px;
 }
-.playButtonImg {
-  width: clamp(60px, 10vw, 120px);
-  height: auto;
-  cursor: pointer;
+
+.meta b {
+  color: #777;
+  margin: 0 7px;
 }
-.arrowRow {
+
+.description {
+  color: #aaa;
+  font-size: 12px;
+  line-height: 1.75;
+  max-width: 420px;
+  margin: 0;
+}
+
+/* PLAY BUTTON */
+
+.playArea {
+  position: absolute;
+  left: 44%;
+  top: 59%;
   display: flex;
-  gap: 16px;
   align-items: center;
+  gap: 18px;
 }
-.arrowBtn {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: clamp(36px, 5vw, 55px);
-  height: clamp(36px, 5vw, 55px);
+
+.playArea > span {
+  color: #eee;
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  white-space: nowrap;
+}
+
+.playButton {
+  width: 100px;
+  height: 100px;
+  flex-shrink: 0;
+  border: 2px solid #d71920;
   border-radius: 50%;
-  background-color: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: rgba(0, 0, 0, 0.28);
+  display: grid;
+  place-items: center;
   cursor: pointer;
-  transition: background-color 0.2s ease-in-out;
-}
-.arrowBtn:hover {
-  background-color: rgba(255, 255, 255, 0.2);
+  transition: background 0.3s ease, transform 0.3s ease;
+  box-shadow: none;
 }
 
-.arrowImg {
-  width: 50%;
-  height: 50%;
+.playButton:hover {
+  background: rgba(215, 25, 32, 0.2);
+  transform: scale(1.06);
+}
+
+.playButton img {
+  display: block;
+  width: 25px;
+  height: 30px;
+  object-fit: contain;
+  box-shadow: none;
+  filter: none;
+}
+
+/* SLIDE NAVIGATION */
+
+.navigation {
+  position: absolute;
+  bottom: 12%;
+  left: 0;
+  display: flex;
+  gap: 12px;
+}
+
+.navigation button {
+  width: 38px;
+  height: 38px;
+  border: 0;
+  border-radius: 50%;
+  background: #252323;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: background 0.25s ease;
+}
+
+.navigation button:last-child {
+  background: #777;
+}
+
+.navigation button:hover {
+  background: #d71920;
+}
+
+.navigation img {
+  width: 16px;
+  height: 16px;
   object-fit: contain;
 }
 
+/* TABLETS */
 
-/* @media width: 375px */
-@media (width>= 375px) and (width <=500px){
-.HeroContent{
-    margin-left: 5px;
-    margin-top: 50px;
-}
-.PlayButton img {
-    width: 10px;
-    height: 10px;
-}
-.Description_playBtn
-{
+@media (max-width: 900px) {
+  .copy {
+    width: 55%;
+    top: 23%;
+  }
 
-    gap: 5px;
-    width: 50%
+  .title {
+    font-size: clamp(48px, 8vw, 72px);
+    margin-bottom: 25px;
+  }
 
-}
-    
-.netflix{
-    font-size: small;
-}    
+  .description {
+    font-size: 11px;
+    max-width: 390px;
+  }
 
-.author
-{
-    font-size: small;
-}
-.title
-{
-     font-size: 20px;
+  .playArea {
+    left: 52%;
+    top: 63%;
+  }
+
+  .playButton {
+    width: 78px;
+    height: 78px;
+  }
+
+  .playArea > span {
+    font-size: 13px;
+  }
 }
 
-.description
-{
-    font-size:small;
-}
-.streaming{
+/* MOBILE */
+
+@media (max-width: 760px) {
+  .content {
+    width: calc(100% - 36px);
+  }
+
+  .copy {
+    top: 20%;
+    width: 85%;
+    max-width: 480px;
+  }
+
+  .presented {
+    font-size: 9px;
+    letter-spacing: 0.7px;
+    margin-bottom: 13px;
+  }
+
+  .author {
+    font-size: 11px;
+  }
+
+  .title {
+    font-size: clamp(48px, 12vw, 72px);
+    margin-bottom: 25px;
+  }
+
+  .meta {
+    font-size: 10px;
+    margin-bottom: 12px;
+  }
+
+  .meta b {
+    margin: 0 4px;
+  }
+
+  .description {
+    font-size: 11px;
+    line-height: 1.7;
+    max-width: 430px;
+  }
+
+  .playArea {
+    left: 0;
+    right: auto;
+    top: auto;
+    bottom: 18%;
+    gap: 12px;
+  }
+
+  .playButton {
+    width: 68px;
+    height: 68px;
+  }
+
+  .playButton img {
+    width: 21px;
+    height: 25px;
+  }
+
+  .playArea > span {
     font-size: 12px;
-}
+  }
+
+  .navigation {
+    bottom: 6%;
+  }
+
+  .navigation button {
+    width: 34px;
+    height: 34px;
+  }
 }
 
+/* SMALL PHONES */
+
+@media (max-width: 420px) {
+  .copy {
+    top: 17%;
+    width: 100%;
+  }
+
+  .title {
+    font-size: clamp(43px, 12vw, 58px);
+    margin-bottom: 20px;
+  }
+
+  .presented {
+    font-size: 8px;
+  }
+
+  .meta {
+    font-size: 9px;
+  }
+
+  .description {
+    font-size: 10px;
+    line-height: 1.65;
+  }
+
+  .playArea {
+    bottom: 15%;
+  }
+
+  .playButton {
+    width: 58px;
+    height: 58px;
+  }
+
+  .playArea > span {
+    font-size: 10px;
+  }
+}
