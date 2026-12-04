@@ -1,80 +1,151 @@
-.slider-container {
+
+.sliderContainer {
+  width: min(90%, 1250px);
+  margin: 45px auto 65px;
+  display: grid;
+  grid-template-columns: 170px minmax(0, 1fr);
+  gap: 25px;
+  align-items: stretch;
+}
+
+.sectionIntro {
   display: flex;
   flex-direction: column;
-  background-color: black;
-  width: 100%;
-  padding: 20px 16px 40px;
-  box-sizing: border-box;
-  overflow: hidden; /* prevents container itself from overflowing viewport */
+  justify-content: space-between;
+  padding: 0 0 5px;
+  min-height: 300px;
 }
 
-.slider-title {
-  font-size: clamp(24px, 6vw, 40px);
-  color: red;
+.sectionIntro h2 {
+  color: #d71920;
   font-family: 'Bebas Neue', sans-serif;
-  font-weight: 400;
-  font-style: normal;
-  text-align: left;
-  margin-bottom: 16px;
+  font-size: 38px;
+  line-height: 1;
+  margin: 0;
 }
 
-/* Mobile base: horizontal scroll strip, matches "Drag to Next" pattern */
-.slider-track {
+.dragHint {
   display: flex;
+  align-items: center;
   gap: 12px;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  -webkit-overflow-scrolling: touch;
-  padding-bottom: 8px;
+  color: #bcb4b4;
+  font-size: 9px;
+  letter-spacing: 1px;
+  white-space: nowrap;
 }
 
-.slide-item {
-  flex: 0 0 auto;
-  width: clamp(140px, 40vw, 220px);
-  scroll-snap-align: start;
+.dragHint i {
+  display: inline-block;
+  width: 34px;
+  height: 1px;
+  background: #777;
+  position: relative;
+}
+
+.dragHint i::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: -3px;
+  width: 6px;
+  height: 6px;
+  border-top: 1px solid #777;
+  border-right: 1px solid #777;
+  transform: rotate(45deg);
+}
+
+.sliderTrack {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  min-width: 0;
+}
+
+.slideItem {
+  position: relative;
+  min-width: 0;
+  aspect-ratio: 2 / 3;
   overflow: hidden;
-  border-radius: 8px;
-  cursor: pointer;
-  transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+  background: #111;
+  border-radius: 5px;
+  box-shadow: 0 5px 18px rgba(0, 0, 0, 0.4);
 }
 
-.slide-item:hover {
-  transform: scale(1.05);
-  box-shadow: 0 15px 20px rgba(224, 7, 7, 0.9);
-}
-
-.slide-img {
-  width: 100%;
-  aspect-ratio: 2 / 3; /* matches typical movie poster proportions */
-  object-fit: cover;
+.slideImage {
   display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #111;
+  transition: transform 0.4s ease;
 }
-/* Tablet and up: switch to a 4-column grid, no scroll needed */
-@media (min-width: 768px) {
-  .slider-track {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    overflow-x: visible;
+
+.slideItem:hover .slideImage {
+  transform: scale(1.04);
+}
+
+.rank {
+  position: absolute;
+  right: 8px;
+  bottom: 0;
+  color: white;
+  font-size: clamp(45px, 6vw, 85px);
+  font-weight: 900;
+  line-height: 0.9;
+  text-shadow: 0 2px 9px #000;
+  pointer-events: none;
+}
+
+@media (max-width: 900px) {
+  .sliderContainer {
+    grid-template-columns: 130px minmax(0, 1fr);
+    gap: 18px;
   }
-  .slide-item {
-    width: 100%;
+
+  .sliderTrack {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .sectionIntro h2 {
+    font-size: 32px;
   }
 }
 
-/* Small laptop and up */
-@media (min-width: 1024px) {
-  .slider-container {
-    flex-direction: row;
-    align-items: flex-start;
-    gap: 24px;
-    padding: 20px 40px 40px;
+@media (max-width: 600px) {
+  .sliderContainer {
+    width: calc(100% - 36px);
+    margin: 35px auto 45px;
+    grid-template-columns: 1fr;
+    gap: 16px;
   }
-  .slider-title {
-    width: 20%;
-    text-align: center;
-    margin-bottom: 0;
+
+  .sectionIntro {
+    min-height: auto;
+    gap: 12px;
   }
-  .slider-track {
-    width: 80%;
+
+  .sectionIntro h2 {
+    font-size: 32px;
+  }
+
+  .sliderTrack {
+    display: flex;
+    overflow-x: auto;
+    gap: 12px;
+    padding: 4px 2px 14px;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: thin;
+  }
+
+  .slideItem {
+    flex: 0 0 175px;
+    aspect-ratio: 2 / 3;
+    scroll-snap-align: start;
+  }
+}
+
+@media (max-width: 380px) {
+  .slideItem {
+    flex-basis: 155px;
   }
 }
