@@ -1,54 +1,29 @@
 import styles from './Footer.module.css'
-import email_icon from '../../components/footer/footer assets/email-5-24.png'
-import phone_icon from '../../components/footer/footer assets/phone-24.png'
-import facebook_icon from '../../components/footer/footer assets/facebook-3-24.png'
-import instagram_icon from '../../components/footer/footer assets/instagram-3-24.png'
-import twitter_icon from '../../components/footer/footer assets/twitter-2-24.png'
-import youtube_icon from '../../components/footer/footer assets/youtube-3-24.png'
+import emailIcon from './footer assets/email-5-24.png'
+import phoneIcon from './footer assets/phone-24.png'
+import facebookIcon from './footer assets/facebook-3-24.png'
+import instagramIcon from './footer assets/instagram-3-24.png'
+import twitterIcon from './footer assets/twitter-2-24.png'
+import youtubeIcon from './footer assets/youtube-3-24.png'
 
-const Footer = () => {
+export default function Footer() {
   return (
-    <div className={styles.footer}>
+    <footer className={styles.footer}>
       <div className={styles.brand}>
-        <h2 className={styles.logo}><span className={styles.s_logo}>S-</span>flix</h2>
-        <div className={styles.contacts}>
-          <span className={styles.email}><img src={email_icon} alt="Email" /> <h3>sphoswa2@gmail.com</h3></span>
-          <span className={styles.phone}><img src={phone_icon} alt="Phone" /> <h3>0699342225</h3></span>
-        </div>
+        <a className={styles.logo} href="#"><span>tri</span>lok.</a>
+        <p><img src={emailIcon} alt="" /> trilok007@sample.com</p>
+        <p><img src={phoneIcon} alt="" /> +001 2390 27649</p>
+        <small>Best viewed on Google Chrome 80+, Microsoft Edge 91+, Mozilla Firefox 75+, Safari 5.1.5+<br />Copyright © 2023 trilok. All rights reserved.</small>
       </div>
-
-      <div className={styles.company}>
-        <h2>Company</h2>
-        <a href="#">About Us</a>
-        <a href="#">Privacy Policy</a>
-        <a href="#">Contact Us</a>
-      </div>
-
-      <div className={styles.PremiumMovies}>
-        <h2>Premium Movies</h2>
-        <a href="#">The Wife</a>
-        <a href="#">Premal</a>
-        <a href="#">Dead Evil</a>
-      </div>
-
-      <div className={styles.Quick_links}>
-        <h2>Quick Links</h2>
-        <a href="#">Terms of Use</a>
-        <a href="#">Error</a>
-        <a href="#">Share of Feedback</a>
-      </div>
-
-      <div className={styles.FollowUs}>
-        <h2>Follow Us</h2>
-        <span className={styles.Socials}>
-          <img src={facebook_icon} alt="Facebook" className={styles.socialIcon} />
-          <img src={twitter_icon} alt="Twitter" className={styles.socialIcon} />
-          <img src={instagram_icon} alt="Instagram" className={styles.socialIcon} />
-          <img src={youtube_icon} alt="YouTube" className={styles.socialIcon} />
-        </span>
-      </div>
-    </div>
+      <div className={styles.column}><h3>Company</h3><a href="#">About Us</a><a href="#">Privacy Policy</a><a href="#">Contact Us</a></div>
+      <div className={styles.column}><h3>Premium Movies</h3><a href="#">Primal</a><a href="#">Dead Evil</a><a href="#">Jiesel</a></div>
+      <div className={styles.column}><h3>Quick Links</h3><a href="#">Terms of Use</a><a href="#">Error</a><a href="#">Share Feedback</a></div>
+      <div className={styles.column}><h3>Follow Us</h3><div className={styles.socials}>
+        <a href="#" aria-label="Facebook"><img src={facebookIcon} alt="" /></a>
+        <a href="#" aria-label="Twitter"><img src={twitterIcon} alt="" /></a>
+        <a href="#" aria-label="Instagram"><img src={instagramIcon} alt="" /></a>
+        <a href="#" aria-label="YouTube"><img src={youtubeIcon} alt="" /></a>
+      </div></div>
+    </footer>
   )
 }
-
-export default Footer
