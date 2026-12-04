@@ -1,31 +1,34 @@
-
-import Hero  from './components/Hero/Hero'
-import  './App.module.css'
+import Hero from './components/Hero/Hero'
 import Footer from './components/footer/Footer'
-import   MainContent  from './components/main/MainContent'
-import styles from './components/main/MainContent.module.css'
+import MainContent from './components/main/MainContent'
+import styles from './App.module.css'
 
-
+const genres = [
+  { name: 'ROMANTIC', className: 'romantic' },
+  { name: 'THRILLER', className: 'thriller' },
+  { name: 'COMEDY', className: 'comedy' },
+  { name: 'ADVENTURE', className: 'adventure' },
+]
 
 export default function App() {
   return (
-    <>
-    <div className='appContainer'>
-    <Hero />
-    <MainContent  />
-
-    <section className={styles.SG_Content}>
-    <h1 className={styles.SG_Topic}>SELECT GENRE</h1>
-    <div className={styles.SG_pics}>
-        <h2 className={styles.genre} style={{backgroundColor: 'red', width:'220px', transition: 'transform 0.3s ease-in-out', boxShadow: '0.3s ease-in-out', borderRadius:'8px', textAlign:'center'}}>ROMANTIC</h2>
-        <h2 className={styles.genre} style={{backgroundColor: 'purple', width:'220px', transitionDuration: '0.4s', borderRadius:'8px', textAlign:'center'}}>Romentic <br /> Comedy</h2>
-        <h2 className={styles.genre} style={{backgroundColor: 'darkcyan', width:'220px', transitionDuration: '0.4s', borderRadius:'8px', textAlign:'center'}}>THRILLER</h2>
-        <h2 className={styles.genre} style={{backgroundColor: ' rgb(255, 193, 38)', width:'220px', transitionDuration: '0.4s', transition: 'all 0.4s', borderRadius:'8px', textAlign:'center'}}>ADVENTURE</h2>
+    <div className={styles.appContainer}>
+      <Hero />
+      <MainContent />
+      <section className={styles.genreSection}>
+        <div className={styles.sectionIntro}>
+          <h2>SELECT<br />GENRE</h2>
+          <span className={styles.dragHint}>DRAG TO NEXT <i /></span>
         </div>
-     </section>
-
-    <Footer />
+        <div className={styles.genreTrack}>
+          {genres.map((genre) => (
+            <button key={genre.name} className={`${styles.genreCard} ${styles[genre.className]}`}>
+              {genre.name}
+            </button>
+          ))}
+        </div>
+      </section>
+      <Footer />
     </div>
-    </> 
-    )
+  )
 }

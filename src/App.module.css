@@ -1,25 +1,226 @@
-*, *::before, *::after {
+
+@import url('https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=Montserrat:wght@400;500;600;700;800&display=swap');
+
+:global(*) {
   box-sizing: border-box;
+}
+
+:global(html) {
+  background: #080505;
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+:global(body) {
   margin: 0;
-  padding: 0;
+  min-width: 320px;
+  width: 100%;
+  background: #080505;
+  color: #f5f2f2;
+  font-family: Montserrat, Arial, sans-serif;
+  overflow-x: hidden;
+}
+
+:global(button) {
+  font: inherit;
 }
 
 .appContainer {
+  width: 100%;
+  min-height: 100vh;
+  overflow: hidden;
+  background: #080505;
+}
+
+/* Genre section */
+
+.genreSection {
+  width: 100%;
+  padding: 0 clamp(18px, 6.4vw, 122px);
+  margin: 58px auto 85px;
+
+  display: grid;
+  grid-template-columns: 190px minmax(0, 1fr);
+  gap: 28px;
+  align-items: stretch;
+}
+
+.sectionIntro {
   display: flex;
   flex-direction: column;
-  width: 100%;
-  overflow-x: hidden; /* safety net against any child overflow */
+  justify-content: space-between;
+  min-height: 200px;
+  padding-bottom: 5px;
 }
 
-/* media query for 768px (tablet) */
-@media (min-width: 768px) {
-
+.sectionIntro h2 {
+  margin: 0;
+  color: #d71920;
+  font: 44px/.98 'Bebas Neue', sans-serif;
+  letter-spacing: .4px;
 }
 
-/* media query for 1024px (desktop) */
-@media (min-width: 1024px) {
-  .appContainer {
-    max-width: 1440px; /* optional: cap content width on large screens */
-    margin: 0 auto;
+.dragHint {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #bcb4b4;
+  font-size: 9px;
+  letter-spacing: 1px;
+}
+
+.dragHint i {
+  display: inline-block;
+  width: 34px;
+  height: 1px;
+  background: #777;
+  position: relative;
+}
+
+.dragHint i::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: -3px;
+  width: 6px;
+  height: 6px;
+  border-top: 1px solid #777;
+  border-right: 1px solid #777;
+  transform: rotate(45deg);
+}
+
+/* Genre cards */
+
+.genreTrack {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 9px;
+  min-width: 0;
+}
+
+.genreCard {
+  min-width: 0;
+  min-height: 200px;
+  border: 0;
+  color: white;
+  font-size: 16px;
+  font-weight: 800;
+  cursor: pointer;
+
+  position: relative;
+  z-index: 1;
+
+  transition:
+    transform .35s ease,
+    box-shadow .35s ease,
+    filter .35s ease;
+}
+
+.genreCard:hover {
+  transform: translateY(-10px) scale(1.04);
+  box-shadow:
+    0 12px 25px rgba(215, 25, 32, .35),
+    0 0 18px rgba(215, 25, 32, .45);
+
+  filter: brightness(1.15);
+  z-index: 2;
+}
+
+.genreCard:active {
+  transform: translateY(-3px) scale(.97);
+}
+
+.genreCard:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 4px;
+}
+
+.romantic {
+  background: #ed292d;
+}
+
+.thriller {
+  background: #8b19ed;
+}
+
+.comedy {
+  background: #08b3a9;
+}
+
+.adventure {
+  background: #f5a018;
+}
+
+/* Tablet */
+
+@media (max-width: 1024px) {
+  .genreSection {
+    grid-template-columns: 150px minmax(0, 1fr);
+    gap: 20px;
+  }
+
+  .sectionIntro h2 {
+    font-size: 38px;
+  }
+
+  .genreCard {
+    min-height: 180px;
+    font-size: 14px;
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 760px) {
+  .genreSection {
+    padding: 0 18px;
+    margin: 42px auto 52px;
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .sectionIntro {
+    min-height: auto;
+    gap: 14px;
+  }
+
+  .sectionIntro h2 {
+    font-size: 36px;
+  }
+
+  .genreTrack {
+    display: flex;
+    overflow-x: auto;
+    overflow-y: hidden;
+    gap: 12px;
+    padding: 12px 5px 20px;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: thin;
+    scrollbar-color: #555 transparent;
+  }
+
+  .genreCard {
+    flex: 0 0 170px;
+    min-height: 150px;
+    scroll-snap-align: start;
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 400px) {
+  .genreCard {
+    flex-basis: 145px;
+    min-height: 135px;
+    font-size: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .genreCard {
+    transition: none;
+  }
+
+  .genreCard:hover {
+    transform: none;
   }
 }
